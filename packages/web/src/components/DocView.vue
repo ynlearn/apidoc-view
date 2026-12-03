@@ -74,7 +74,13 @@
     <!-- 响应 -->
     <section id="doc-responses" class="doc-section">
       <h2 class="af-section-title">响应</h2>
-      <div v-for="resp in operation.responses" :key="resp.status" class="response-block" :id="`resp-${resp.status}`">
+      <div
+        v-for="resp in operation.responses"
+        :key="resp.status"
+        class="response-block"
+        :class="`resp-${statusClass(resp.status)}`"
+        :id="`resp-${resp.status}`"
+      >
         <div class="response-head">
           <span class="status-badge" :class="statusClass(resp.status)">{{ resp.status }}</span>
           <span class="response-desc">{{ resp.description }}</span>
@@ -150,9 +156,9 @@ async function copy(text: string) {
 
 <style scoped>
 .doc-view {
-  max-width: 900px;
+  max-width: 940px;
   margin: 0 auto;
-  padding: 32px 48px 96px;
+  padding: 34px 52px 100px;
 }
 .doc-breadcrumb {
   display: flex;
@@ -160,13 +166,15 @@ async function copy(text: string) {
   gap: 6px;
   font-size: 12px;
   color: var(--af-text-tertiary);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
+.doc-breadcrumb .el-icon { font-size: 10px; color: var(--af-text-placeholder); }
 .doc-title {
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
   line-height: 1.35;
-  margin: 0 0 20px;
+  letter-spacing: -.5px;
+  margin: 0 0 18px;
   color: var(--af-text);
 }
 .doc-path-bar {
@@ -174,26 +182,29 @@ async function copy(text: string) {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  padding-bottom: 22px;
-  border-bottom: 1px solid var(--af-border-light);
+  padding: 12px 14px;
+  margin-bottom: 22px;
+  border: 1px solid var(--af-border-light);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbfbfe 0%, #f7f7fc 100%);
 }
 .doc-path {
   font-family: var(--af-mono);
   font-size: 12.5px;
   color: var(--af-text-secondary);
-  background: var(--af-bg-subtle);
-  border: 1px solid var(--af-border-light);
-  border-radius: 4px;
-  padding: 3px 10px;
+  background: #fff;
+  border: 1px solid var(--af-border);
+  border-radius: 7px;
+  padding: 3px 11px;
 }
 .doc-debug-btn { margin-left: auto; }
 .doc-section { scroll-margin-top: 24px; }
 .param-tabs { margin-bottom: 18px; }
 .param-group-title {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--af-text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 .param-count {
   display: inline-block;
@@ -201,33 +212,45 @@ async function copy(text: string) {
   text-align: center;
   background: var(--af-primary-light);
   color: var(--af-primary);
-  border-radius: 9px;
+  border-radius: 999px;
   font-size: 11px;
-  padding: 0 5px;
+  font-weight: 600;
+  padding: 0 6px;
   margin-left: 4px;
 }
-.table-wrap { width: 100%; overflow-x: auto; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--af-border-light);
+  border-radius: 12px;
+  background: #fff;
+}
 .doc-table {
   width: 100%;
   min-width: 560px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
 }
 .doc-table th, .doc-table td {
-  border: 1px solid var(--af-border);
+  border: 0;
+  border-bottom: 1px solid var(--af-border-light);
   padding: 10px 14px;
   text-align: left;
   vertical-align: top;
   line-height: 1.6;
 }
 .doc-table th {
-  background: var(--af-bg-subtle);
+  background: #f8f9fc;
   font-weight: 600;
   color: var(--af-text-secondary);
   white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: .2px;
 }
 .doc-table tbody tr { transition: background .12s; }
-.doc-table tbody tr:hover { background: var(--af-primary-lighter); }
+.doc-table tbody tr:hover { background: #faf9ff; }
+.doc-table tbody tr:last-child td { border-bottom: 0; }
 .cell-name { color: var(--af-primary); font-family: var(--af-mono); font-size: 12px; }
 .cell-type { color: #722ed1; font-family: var(--af-mono); font-size: 12px; }
 .cell-required { color: var(--af-red); font-weight: 600; }
@@ -235,20 +258,35 @@ async function copy(text: string) {
 .cell-desc { color: var(--af-text-secondary); }
 .cell-example { color: var(--af-green); font-size: 11.5px; word-break: break-all; }
 .title-tag { margin-left: 8px; vertical-align: middle; }
-.media-block, .response-block {
+.media-block {
   border: 1px solid var(--af-border-light);
-  border-radius: var(--af-radius-lg);
-  padding: 18px 20px;
+  border-radius: 12px;
+  padding: 18px 20px 20px;
   margin-bottom: 16px;
   background: var(--af-bg);
+  box-shadow: var(--af-shadow-sm);
 }
+.response-block {
+  border: 1px solid var(--af-border-light);
+  border-left: 3px solid var(--af-border);
+  border-radius: 12px;
+  padding: 18px 20px 20px;
+  margin-bottom: 16px;
+  background: var(--af-bg);
+  box-shadow: var(--af-shadow-sm);
+}
+.response-block.resp-st-success { border-left-color: #22c55e; }
+.response-block.resp-st-warn { border-left-color: #f59e0b; }
+.response-block.resp-st-error { border-left-color: #ef4444; }
+.response-block.resp-st-info { border-left-color: #94a3b8; }
 .media-head { margin-bottom: 10px; }
 .media-type {
   display: inline-block;
-  background: var(--af-bg-hover);
+  background: #f3f4f9;
   color: var(--af-text-secondary);
-  border-radius: 4px;
-  padding: 2px 8px;
+  border: 1px solid #e8eaf2;
+  border-radius: 6px;
+  padding: 1px 8px;
   font-family: var(--af-mono);
   font-size: 11.5px;
   margin-bottom: 8px;
@@ -266,9 +304,9 @@ async function copy(text: string) {
 .status-badge {
   font-family: var(--af-mono);
   font-size: 12px;
-  font-weight: 600;
-  padding: 2px 9px;
-  border-radius: 4px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
 }
 .st-success { background: #e8ffea; color: #00a20d; }
 .st-warn { background: #fff7e8; color: #d46b08; }
@@ -276,11 +314,18 @@ async function copy(text: string) {
 .st-info { background: var(--af-bg-hover); color: var(--af-text-secondary); }
 .response-desc { color: var(--af-text-secondary); font-size: 13px; }
 .response-empty { padding: 8px 0; font-size: 12px; }
-.doc-placeholder { height: 100%; display: flex; align-items: center; justify-content: center; }
+.doc-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(600px 260px at 50% 30%, rgba(106, 92, 245, .05), transparent 70%);
+}
 
 @media (max-width: 768px) {
   .doc-view { padding: 18px 16px 50px; }
-  .doc-title { font-size: 22px; }
+  .doc-title { font-size: 23px; }
   .doc-breadcrumb { font-size: 11px; }
+  .doc-path-bar { padding: 10px 12px; }
 }
 </style>

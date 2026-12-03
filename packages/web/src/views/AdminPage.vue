@@ -60,10 +60,10 @@
                 <span v-else class="mono">{{ row.rawFormat.toUpperCase() }}</span>
               </template>
             </el-table-column>
-            <el-table-column label="更新时间" width="170">
+            <el-table-column label="更新时间" width="160">
               <template #default="{ row }">{{ fmtTime(row.updatedAt) }}</template>
             </el-table-column>
-            <el-table-column label="操作" width="340" fixed="right">
+            <el-table-column label="操作" width="262" fixed="right">
               <template #default="{ row }">
                 <el-button link type="primary" size="small" @click="openPreview(row)">预览</el-button>
                 <el-button
@@ -479,7 +479,15 @@ function onViewHistory(row: HistoryEntry) {
 </script>
 
 <style scoped>
-.admin-page { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.admin-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 8% -8%, rgba(106, 92, 245, .06), transparent 60%),
+    var(--af-bg-subtle);
+}
 .admin-loading {
   height: 100%;
   display: flex;
@@ -488,15 +496,24 @@ function onViewHistory(row: HistoryEntry) {
   color: var(--af-text-tertiary);
   font-size: 13px;
 }
-.admin-body { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+.admin-body {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  overflow: hidden;
+}
 .admin-menu {
-  width: 208px;
+  width: 212px;
   flex-shrink: 0;
-  border-right: 1px solid var(--af-border);
-  background: var(--af-bg-subtle);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  background: var(--af-bg);
   padding: 18px 12px;
   display: flex;
   flex-direction: column;
+  box-shadow: var(--af-shadow-sm);
 }
 .menu-title {
   font-size: 11px;
@@ -504,31 +521,45 @@ function onViewHistory(row: HistoryEntry) {
   color: var(--af-text-tertiary);
   text-transform: uppercase;
   letter-spacing: .6px;
-  padding: 0 10px 10px;
+  padding: 0 10px 12px;
 }
 .menu-item {
   display: flex;
   align-items: center;
   gap: 9px;
   padding: 9px 11px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 13px;
   color: var(--af-text-secondary);
   cursor: pointer;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+  transition: all .14s ease;
 }
 .menu-item:hover { background: var(--af-bg-hover); color: var(--af-primary); }
-.menu-item.active { background: var(--af-primary-light); color: var(--af-primary); font-weight: 600; }
-.admin-main { flex: 1; min-width: 0; overflow-y: auto; background: var(--af-bg); }
-.admin-section { max-width: 1120px; padding: 32px 40px 80px; }
+.menu-item.active {
+  background: linear-gradient(90deg, #f0edff 0%, #f8f6ff 100%);
+  color: var(--af-primary);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--af-primary);
+}
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  background: var(--af-bg);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
+}
+.admin-section { max-width: 1160px; padding: 32px 40px 80px; }
 .section-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
-.section-head h2 { margin: 0 0 5px; font-size: 20px; font-weight: 600; }
+.section-head h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.4px; }
 .section-desc { margin: 0; font-size: 12.5px; color: var(--af-text-tertiary); }
 .section-desc code { color: var(--af-primary); background: var(--af-primary-lighter); padding: 1px 5px; border-radius: 3px; }
 .admin-table { font-size: 12.5px; width: 100%; }
@@ -569,9 +600,19 @@ function onViewHistory(row: HistoryEntry) {
 .preview-op-summary { color: var(--af-text-tertiary); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (max-width: 768px) {
-  .admin-menu { width: 64px; padding: 14px 6px; }
+  .admin-body { padding: 0; gap: 0; }
+  .admin-menu {
+    width: 64px;
+    padding: 14px 6px;
+    border: 0;
+    border-right: 1px solid var(--af-border);
+    border-radius: 0;
+    box-shadow: none;
+  }
   .menu-title, .menu-item span { display: none; }
   .menu-item { justify-content: center; }
+  .menu-item.active { box-shadow: inset 3px 0 0 var(--af-primary); }
+  .admin-main { border: 0; border-radius: 0; box-shadow: none; }
   .admin-section { padding: 18px 12px 50px; }
 }
 </style>

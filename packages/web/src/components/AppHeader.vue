@@ -51,15 +51,16 @@ async function onLogout() {
 
 <style scoped>
 .af-header {
-  height: 60px;
+  height: 64px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 24px;
-  background: var(--af-bg);
-  border-bottom: 1px solid var(--af-border);
+  padding: 0 26px;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid rgba(230, 232, 240, .8);
   position: relative;
   z-index: 10;
 }
@@ -73,47 +74,71 @@ async function onLogout() {
 .af-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   cursor: pointer;
   user-select: none;
+  transition: opacity .16s ease;
 }
+.af-logo:hover { opacity: .82; }
 .af-logo-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #6a5cf5, #8b7bff);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--af-primary-gradient);
   color: #fff;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(106, 92, 245, .3);
+  box-shadow: 0 6px 14px rgba(106, 92, 245, .32), inset 0 1px 0 rgba(255, 255, 255, .28);
+  letter-spacing: -.5px;
 }
 .af-logo-text {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--af-text);
+  letter-spacing: -.2px;
 }
 .af-header-divider {
   width: 1px;
-  height: 18px;
+  height: 20px;
   background: var(--af-border);
 }
 .af-header-sub {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
   color: var(--af-text-tertiary);
   white-space: nowrap;
 }
+.af-header-sub::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .12);
+}
 .af-user {
-  font-size: 12.5px;
-  color: var(--af-text-tertiary);
-  padding-left: 12px;
-  border-left: 1px solid var(--af-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--af-primary);
+  background: var(--af-primary-light);
+  border: 1px solid #e2ddff;
+  border-radius: 999px;
+  padding: 1px 10px;
+  margin-left: 4px;
 }
 .af-logout { color: var(--af-text-secondary); }
+.af-logout:hover { color: var(--af-primary); background: var(--af-primary-lighter); }
 
 @media (max-width: 900px) {
   .af-header-sub, .af-header-divider, .af-user { display: none; }
+}
+@media (max-width: 600px) {
+  .af-header { padding: 0 14px; gap: 10px; }
+  .af-logo-text { font-size: 14.5px; }
 }
 </style>

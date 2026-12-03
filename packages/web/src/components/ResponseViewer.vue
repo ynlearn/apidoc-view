@@ -115,7 +115,7 @@ function downloadResponse() {
 .response-viewer {
   height: 100%;
   overflow: auto;
-  padding: 10px 14px;
+  padding: 8px 4px;
 }
 .response-empty {
   display: flex;
@@ -139,12 +139,15 @@ function downloadResponse() {
 .resp-meta {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   color: var(--af-text-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
+  background: #f5f6fa;
+  border-radius: 999px;
+  padding: 2px 9px;
 }
 .resp-body {
-  max-height: 320px;
+  max-height: 360px;
   overflow: auto;
 }
 .heavy-placeholder {
@@ -160,19 +163,21 @@ function downloadResponse() {
 }
 .heavy-placeholder .el-icon { color: var(--af-orange, #ff7d00); }
 .json-pretty-wrap {
-  background: var(--af-bg-subtle);
-  border: 1px solid var(--bb-border);
-  border-radius: 6px;
-  padding: 10px;
-  max-height: 320px;
+  background: #fafbfe;
+  border: 1px solid var(--af-border-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  max-height: 360px;
   overflow: auto;
   font-size: 12px;
 }
 .header-row {
-  padding: 3px 0;
+  padding: 5px 8px;
   font-size: 12px;
-  border-bottom: 1px dashed var(--af-border-light);
+  border-bottom: 1px solid var(--af-border-light);
+  border-radius: 4px;
 }
+.header-row:hover { background: #faf9ff; }
 .header-key {
   font-weight: 600;
   color: var(--af-primary);

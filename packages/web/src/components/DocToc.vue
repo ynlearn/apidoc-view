@@ -58,51 +58,50 @@ function scrollTo(id: string) {
 
 <style scoped>
 .doc-toc {
-  width: 208px;
+  width: 216px;
   flex-shrink: 0;
-  border-left: 1px solid var(--af-border-light);
-  padding: 26px 16px;
+  padding: 24px 16px;
   overflow-y: auto;
   background: var(--af-bg);
 }
 .toc-head {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 7px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--af-text-secondary);
-  margin-bottom: 12px;
-  padding-left: 8px;
+  letter-spacing: .3px;
+  margin-bottom: 14px;
+  padding-left: 9px;
 }
+.toc-head .el-icon { color: var(--af-primary); font-size: 14px; }
 .toc-nav {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid var(--af-border);
-  margin-left: 8px;
+  gap: 2px;
 }
 .toc-item {
   display: block;
   font-size: 12px;
   line-height: 1.5;
   color: var(--af-text-tertiary);
-  padding: 5px 8px 5px 12px;
-  margin-left: -1px;
-  border-left: 2px solid transparent;
+  padding: 6px 9px;
+  border-radius: 7px;
   text-decoration: none;
-  transition: all .15s;
+  transition: all .15s ease;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.toc-item:hover { color: var(--af-primary); }
+.toc-item:hover { color: var(--af-primary); background: var(--af-primary-lighter); }
 .toc-item.active {
   color: var(--af-primary);
-  border-left-color: var(--af-primary);
   font-weight: 600;
-  background: var(--af-primary-lighter);
+  background: var(--af-primary-light);
+  box-shadow: inset 2px 0 0 var(--af-primary);
 }
-.toc-item.indent { padding-left: 22px; font-size: 11.5px; }
+.toc-item.indent { padding-left: 20px; font-size: 11.5px; }
 
 @media (max-width: 1100px) {
   .doc-toc { display: none; }

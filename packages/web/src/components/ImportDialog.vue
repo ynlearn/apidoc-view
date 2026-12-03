@@ -234,4 +234,16 @@ async function onImport() {
   border-top: 1px dashed var(--af-border);
 }
 .import-group-select { width: 100%; }
+.import-tip { line-height: 1.7; }
+:deep(.el-upload-dragger) {
+  border-radius: 12px;
+  border: 1.5px dashed #d9dce8;
+  background: #fafbfe;
+  transition: all .16s ease;
+}
+:deep(.el-upload-dragger:hover) {
+  border-color: var(--af-primary);
+  background: var(--af-primary-lighter);
+}
+:deep(.el-upload-dragger .el-icon--upload) { color: var(--af-primary); }
 </style>

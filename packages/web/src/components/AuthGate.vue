@@ -83,32 +83,64 @@ async function onSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--af-bg-subtle);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(680px 440px at 16% 8%, rgba(106, 92, 245, .18), transparent 62%),
+    radial-gradient(560px 400px at 88% 92%, rgba(56, 132, 255, .13), transparent 62%),
+    #f6f7fb;
   padding: 24px;
 }
+.gate-page::before,
+.gate-page::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.gate-page::before {
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  right: 8%;
+  border: 1px solid rgba(106, 92, 245, .16);
+  box-shadow: 0 0 0 40px rgba(106, 92, 245, .04), 0 0 0 80px rgba(106, 92, 245, .025);
+}
+.gate-page::after {
+  width: 220px;
+  height: 220px;
+  bottom: -80px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(106, 92, 245, .1), transparent 70%);
+}
 .gate-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 380px;
-  background: var(--af-bg);
-  border: 1px solid var(--af-border);
-  border-radius: var(--af-radius-lg);
-  box-shadow: var(--af-shadow);
-  padding: 32px 28px 28px;
+  max-width: 400px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(31, 35, 58, .14), 0 2px 8px rgba(31, 35, 58, .04);
+  padding: 38px 32px 32px;
 }
 .gate-logo {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #6a5cf5, #8b7bff);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--af-primary-gradient);
   color: #fff;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 21px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(106, 92, 245, .3), inset 0 1px 0 rgba(255, 255, 255, .3);
 }
-.gate-title { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
-.gate-desc { margin: 0 0 20px; font-size: 12.5px; color: var(--af-text-tertiary); line-height: 1.7; }
+.gate-title { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -.4px; }
+.gate-desc { margin: 0 0 24px; font-size: 12.5px; color: var(--af-text-tertiary); line-height: 1.75; }
 .gate-submit { width: 100%; margin-top: 4px; }
+.gate-card :deep(.el-form-item__label) { font-size: 12.5px; color: var(--af-text-secondary); }
 </style>

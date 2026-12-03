@@ -65,9 +65,12 @@ function displayType(schema: SchemaView): string {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px;
-  padding: 3px 0;
-  border-bottom: 1px dashed var(--af-border-light);
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--af-border-light);
+  border-radius: 5px;
+  transition: background .12s ease;
 }
+.schema-row:hover { background: #faf9ff; }
 .schema-name {
   font-family: var(--af-mono);
   font-size: 12.5px;
@@ -79,9 +82,13 @@ function displayType(schema: SchemaView): string {
   font-weight: 600;
 }
 .schema-type {
-  color: var(--af-text-tertiary);
+  color: #7c5cbf;
   font-family: var(--af-mono);
-  font-size: 12px;
+  font-size: 11px;
+  background: #f5f0ff;
+  border-radius: 5px;
+  padding: 0 6px;
+  line-height: 18px;
 }
 .schema-desc {
   color: var(--af-text-secondary);
@@ -89,7 +96,7 @@ function displayType(schema: SchemaView): string {
 .schema-nested {
   width: 100%;
   padding-left: 16px;
-  border-left: 2px solid var(--af-border);
-  margin: 4px 0;
+  border-left: 2px solid #e9e4ff;
+  margin: 5px 0 2px;
 }
 </style>

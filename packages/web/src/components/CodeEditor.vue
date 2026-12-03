@@ -68,10 +68,11 @@ onBeforeUnmount(() => {
 <style scoped>
 .code-editor {
   width: 100%;
-  border: 1px solid var(--bb-border);
-  border-radius: 6px;
+  border: 1px solid #2a2e3d;
+  border-radius: 10px;
   overflow: hidden;
   font-size: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 6px 18px rgba(20, 24, 36, .1);
 }
 .code-editor :deep(.cm-editor) {
   height: 100%;

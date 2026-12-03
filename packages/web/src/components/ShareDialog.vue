@@ -206,10 +206,22 @@ async function removeShare(row: ShareSummary) {
 <style scoped>
 .share-create { margin-bottom: 8px; }
 .share-section-title {
+  position: relative;
   font-size: 13px;
   font-weight: 600;
   color: var(--af-text-secondary);
   margin-bottom: 12px;
+  padding-left: 11px;
+}
+.share-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--af-primary-gradient);
 }
 .share-count {
   color: var(--af-text-placeholder);

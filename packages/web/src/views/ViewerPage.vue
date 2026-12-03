@@ -166,7 +166,15 @@ function onOpenDebug() {
 </script>
 
 <style scoped>
-.viewer-page { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.viewer-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 500px at 12% -8%, rgba(106, 92, 245, .07), transparent 60%),
+    var(--af-bg-subtle);
+}
 .viewer-loading {
   height: 100%;
   display: flex;
@@ -175,12 +183,23 @@ function onOpenDebug() {
   color: var(--af-text-tertiary);
   font-size: 13px;
 }
-.viewer-body { flex: 1; display: flex; min-height: 0; overflow: hidden; position: relative; }
-.viewer-sidebar {
-  width: 264px;
-  flex-shrink: 0;
-  border-right: 1px solid var(--af-border);
+.viewer-body {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
   overflow: hidden;
+  position: relative;
+}
+.viewer-sidebar {
+  width: 272px;
+  flex-shrink: 0;
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  background: var(--af-bg);
+  overflow: hidden;
+  box-shadow: var(--af-shadow-sm);
 }
 .viewer-main {
   flex: 1;
@@ -189,15 +208,20 @@ function onOpenDebug() {
   flex-direction: column;
   overflow: hidden;
   background: var(--af-bg);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
 }
 .viewer-toolbar {
-  height: 52px;
+  height: 58px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  gap: 14px;
+  padding: 0 26px;
   border-bottom: 1px solid var(--af-border-light);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfdff 100%);
 }
 .viewer-md-title {
   font-size: 14px;
@@ -207,40 +231,76 @@ function onOpenDebug() {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.viewer-tabs { height: 100%; }
-.viewer-tabs :deep(.el-tabs__header) { margin: 0; height: 100%; }
+.viewer-tabs { height: auto; }
+.viewer-tabs :deep(.el-tabs__header) { margin: 0; }
 .viewer-tabs :deep(.el-tabs__nav-wrap::after) { display: none; }
-.viewer-tabs :deep(.el-tabs__item) { height: 52px; font-size: 14px; }
+.viewer-tabs :deep(.el-tabs__nav) {
+  background: var(--af-bg-hover);
+  border-radius: 9px;
+  padding: 3px;
+}
+.viewer-tabs :deep(.el-tabs__item) {
+  height: 30px;
+  line-height: 30px;
+  padding: 0 18px;
+  font-size: 13px;
+  color: var(--af-text-tertiary);
+  border-radius: 7px;
+  transition: all .16s ease;
+}
+.viewer-tabs :deep(.el-tabs__item.is-active) {
+  color: var(--af-primary);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(23, 27, 38, .1);
+}
+.viewer-tabs :deep(.el-tabs__active-bar) { display: none; }
 .toolbar-right { display: flex; align-items: center; gap: 8px; }
-.toolbar-action { color: var(--af-primary); }
+.toolbar-action {
+  color: var(--af-primary);
+  background: var(--af-primary-lighter);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+.toolbar-action:hover { background: var(--af-primary-light); }
 .tree-toggle { display: none; }
 .tree-mask { display: none; }
 .viewer-content { flex: 1; overflow-y: auto; min-height: 0; }
-.viewer-toc { flex-shrink: 0; overflow: hidden; }
+.viewer-toc {
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  background: var(--af-bg);
+  box-shadow: var(--af-shadow-sm);
+}
 
 @media (max-width: 768px) {
   .tree-toggle { display: inline-flex; margin-right: 2px; }
+  .viewer-body { padding: 0; gap: 0; }
   .viewer-sidebar {
     position: absolute;
-    top: 56px;
-    bottom: 0;
-    left: 0;
-    width: 280px;
-    max-width: 82vw;
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    width: 286px;
+    max-width: 84vw;
     transform: translateX(-100%);
     transition: transform .22s ease;
     z-index: 40;
-    box-shadow: var(--af-shadow);
+    border-radius: 16px;
+    box-shadow: var(--af-shadow-lg);
   }
   .viewer-sidebar.mobile-open { transform: translateX(0); }
   .tree-mask {
     display: block;
     position: absolute;
-    inset: 56px 0 0 0;
-    background: rgba(29, 33, 41, .35);
+    inset: 0;
+    background: rgba(23, 27, 38, .38);
+    backdrop-filter: blur(2px);
     z-index: 35;
   }
-  .viewer-toolbar { padding: 0 10px; }
+  .viewer-main { border: 0; border-radius: 0; box-shadow: none; }
+  .viewer-toolbar { padding: 0 12px; height: 54px; }
   .toolbar-action span { display: none; }
 }
 </style>

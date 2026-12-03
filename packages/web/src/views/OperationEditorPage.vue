@@ -551,7 +551,9 @@ onBeforeRouteLeave(async () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--af-bg);
+  background:
+    radial-gradient(900px 420px at 8% -8%, rgba(106, 92, 245, .06), transparent 60%),
+    var(--af-bg-subtle);
 }
 .ope-loading {
   height: 100%;
@@ -570,9 +572,10 @@ onBeforeRouteLeave(async () => {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 0 24px;
-  background: var(--af-bg);
-  border-bottom: 1px solid var(--af-border);
+  padding: 0 26px;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid rgba(230, 232, 240, .8);
 }
 .ope-bar-left,
 .ope-bar-right {
@@ -601,7 +604,9 @@ onBeforeRouteLeave(async () => {
 .ope-body {
   flex: 1;
   display: flex;
+  gap: 12px;
   min-height: 0;
+  padding: 14px;
   overflow: hidden;
 }
 .ope-side {
@@ -609,9 +614,12 @@ onBeforeRouteLeave(async () => {
   flex: 0 0 336px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--af-border);
-  background: var(--af-bg-subtle);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  background: var(--af-sidebar-bg);
   min-height: 0;
+  box-shadow: var(--af-shadow-sm);
+  overflow: hidden;
 }
 .ope-side-hint {
   display: flex;
@@ -694,6 +702,10 @@ onBeforeRouteLeave(async () => {
   display: flex;
   flex-direction: column;
   background: var(--af-bg);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-lg);
+  box-shadow: var(--af-shadow-sm);
+  overflow: hidden;
 }
 .ope-blank {
   flex: 1;
@@ -766,7 +778,7 @@ onBeforeRouteLeave(async () => {
   flex-shrink: 0;
   padding: 14px 0;
   border-top: 1px solid var(--af-border);
-  background: var(--af-bg);
+  background: rgba(255, 255, 255, .92);
 }
 .ope-actions-inner {
   max-width: 1252px;
@@ -790,5 +802,20 @@ onBeforeRouteLeave(async () => {
   .ope-editor-inner { padding: 22px 20px 26px; }
   .ope-actions-inner { padding: 0 20px; }
   .ope-search { width: 180px; }
+}
+
+@media (max-width: 768px) {
+  .ope-body { padding: 0; gap: 0; }
+  .ope-side {
+    width: 210px;
+    flex-basis: 210px;
+    border: 0;
+    border-right: 1px solid var(--af-border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .ope-main { border: 0; border-radius: 0; box-shadow: none; }
+  .ope-bar { padding: 0 12px; }
+  .ope-doc-title { max-width: 150px; }
 }
 </style>
