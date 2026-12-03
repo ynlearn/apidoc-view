@@ -65,28 +65,34 @@
             </el-table-column>
             <el-table-column label="操作" width="262" fixed="right">
               <template #default="{ row }">
-                <el-button link type="primary" size="small" @click="openPreview(row)">预览</el-button>
-                <el-button
-                  v-if="row.rawFormat !== 'markdown'"
-                  link type="primary" size="small"
-                  @click="enterOperations(row)"
-                >接口</el-button>
-                <el-button link type="primary" size="small" @click="openShare(row)">分享</el-button>
-                <el-button
-                  v-if="row.rawFormat === 'markdown'"
-                  link type="primary" size="small"
-                  @click="exportDoc(row.id, 'markdown')"
-                >导出 MD</el-button>
-                <el-dropdown v-else @command="(cmd: string) => exportDoc(row.id, cmd)">
-                  <el-button link type="primary" size="small">导出<el-icon><ArrowDown /></el-icon></el-button>
-                  <template #dropdown>
-                    <el-dropdown-menu>
-                      <el-dropdown-item command="json">导出 JSON</el-dropdown-item>
-                      <el-dropdown-item command="yaml">导出 YAML</el-dropdown-item>
-                    </el-dropdown-menu>
-                  </template>
-                </el-dropdown>
-                <el-button link type="danger" size="small" @click="removeDoc(row)">删除</el-button>
+                <div class="doc-actions">
+                  <el-button link type="primary" size="small" @click="openPreview(row)">预览</el-button>
+                  <el-button
+                    v-if="row.rawFormat !== 'markdown'"
+                    link type="primary" size="small"
+                    @click="enterOperations(row)"
+                  >接口</el-button>
+                  <span v-else class="doc-action-placeholder"></span>
+                  <el-button link type="primary" size="small" @click="openShare(row)">分享</el-button>
+                  <el-button
+                    v-if="row.rawFormat === 'markdown'"
+                    link type="primary" size="small"
+                    class="doc-export"
+                    @click="exportDoc(row.id, 'markdown')"
+                  >导出 MD</el-button>
+                  <el-dropdown v-else trigger="click" @command="(cmd: string) => exportDoc(row.id, cmd)">
+                    <el-button link type="primary" size="small" class="doc-export">
+                      导出<el-icon class="doc-export-caret"><ArrowDown /></el-icon>
+                    </el-button>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <el-dropdown-item command="json">导出 JSON</el-dropdown-item>
+                        <el-dropdown-item command="yaml">导出 YAML</el-dropdown-item>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                  <el-button link type="danger" size="small" @click="removeDoc(row)">删除</el-button>
+                </div>
               </template>
             </el-table-column>
           </el-table>
@@ -563,6 +569,30 @@ function onViewHistory(row: HistoryEntry) {
 .section-desc { margin: 0; font-size: 12.5px; color: var(--af-text-tertiary); }
 .section-desc code { color: var(--af-primary); background: var(--af-primary-lighter); padding: 1px 5px; border-radius: 3px; }
 .admin-table { font-size: 12.5px; width: 100%; }
+.doc-actions {
+  display: grid;
+  grid-template-columns: 34px 34px 34px 60px 34px;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.doc-actions :deep(.el-button) {
+  margin-left: 0;
+  padding: 0 2px;
+  height: 22px;
+  justify-content: flex-start;
+}
+.doc-actions :deep(.el-button + .el-button) { margin-left: 0; }
+.doc-actions :deep(.el-dropdown) {
+  display: flex;
+  justify-content: flex-start;
+}
+.doc-actions .doc-export { gap: 2px; }
+.doc-actions .doc-export-caret {
+  font-size: 10px;
+  margin-left: 1px;
+}
+.doc-action-placeholder { display: block; }
 .doc-title-cell { display: flex; align-items: center; gap: 7px; }
 .doc-title-cell .el-icon { color: var(--af-primary); }
 .mono { font-family: var(--af-mono); }
